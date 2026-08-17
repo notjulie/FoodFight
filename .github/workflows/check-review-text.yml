@@ -1,0 +1,35 @@
+name: Validate approval review text
+
+on:
+  pull_request_review:
+    types: [submitted]
+
+permissions:
+  pull-requests: write
+  contents: read
+
+jobs:
+  validate:
+    if: >
+      github.event.review.state == 'approved'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check approval comment
+        id: review
+        env:
+          REVIEW_BODY: ${{ github.event.review.body }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import sys
+
+          body = os.environ.get("REVIEW_BODY", "")
+          required = "bleem"
+
+          if required.casefold() not in body.casefold():
+              print("Approval comment does not contain 'bleem'.")
+              sys.exit(1)
+
+          print("Approval comment contains 'bleem'.")
+          PY
