@@ -17,7 +17,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace JoystickMonitor
+namespace JoystickMonitor // this is a comment
 {
    /// <summary>
    /// Interaction logic for MainWindow.xaml
@@ -51,7 +51,7 @@ namespace JoystickMonitor
          byte[] pixelData = new byte[imageString.Length / 2];
          for (int i = 0; i < pixelData.Length; ++i)
          {
-            int byteValue = 
+            int byteValue =
                16 * (byte)(imageString[2 * i] - 'A') +
                (byte)(imageString[2 * i + 1] - 'A');
             pixelData[i] = (byte)byteValue;
@@ -125,3 +125,8 @@ namespace JoystickMonitor
       }
    }
 }
+
+
+// cat
+// dog
+// meow
