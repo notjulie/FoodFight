@@ -17,7 +17,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace JoystickMonitor // florgmekistan
+namespace JoystickMonitor // this is a comment
 {
    /// <summary>
    /// Interaction logic for MainWindow.xaml
@@ -125,3 +125,8 @@ namespace JoystickMonitor // florgmekistan
       }
    }
 }
+
+
+// cat
+// dog
+// meow
